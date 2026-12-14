@@ -2,7 +2,7 @@
 
 #define SIZE 100
 
-// Hash Function
+
 int hash(int key, int m)
 {
     return key % m;
