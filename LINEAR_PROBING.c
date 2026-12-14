@@ -1,67 +1,135 @@
+
 #include <stdio.h>
 
-#define SIZE 100
+#define MAX 100
+
+int HT[MAX];
+int m;
 
 
-int hash(int key, int m)
+void initialize()
 {
-    return key % m;
+    int i;
+
+    for(i = 0; i < m; i++)
+    {
+        HT[i] = -1;
+    }
+}
+void insert()
+{
+    int key, index, i;
+
+    printf("Enter the 4-digit Employee Key: ");
+    scanf("%d", &key);
+    index = key % m;
+    for(i = 0; i < m; i++)
+    {
+        int address = (index + i) % m;
+
+        if(HT[address] == -1)
+        {
+            HT[address] = key;
+
+            printf("Employee key %d inserted at address %d\n",
+                   key, address);
+            return;
+        }
+    }
+
+    printf("Hash Table is Full! Insertion not possible.\n");
+}
+void search()
+{
+    int key, index, i;
+
+    printf("Enter the Employee Key to search: ");
+    scanf("%d", &key);
+
+    index = key % m;
+
+    for(i = 0; i < m; i++)
+    {
+        int address = (index + i) % m;
+
+        if(HT[address] == key)
+        {
+            printf("Employee key %d found at address %d\n",
+                   key, address);
+            return;
+        }
+        if(HT[address] == -1)
+        {
+            break;
+        }
+    }
+
+    printf("Employee key not found!\n");
+}
+void display()
+{
+    int i;
+
+    printf("\nHash Table Contents:\n");
+    printf("Address\tEmployee Key\n");
+
+    for(i = 0; i < m; i++)
+    {
+        printf("%d\t", i);
+
+        if(HT[i] == -1)
+            printf("Empty\n");
+        else
+            printf("%d\n", HT[i]);
+    }
 }
 
 int main()
 {
-    int ht[SIZE], n, m;
-    int key, address, i;
-     printf("Enter size of hash table: ");
+    int choice;
+
+    printf("Enter the size of Hash Table: ");
     scanf("%d", &m);
 
-    printf("Enter number of employee records: ");
-    scanf("%d", &n);
-
-
-
-    if (m <= 0 || m > SIZE || n > m || n < 0)
+    if(m <= 0 || m > MAX)
     {
-        printf("Invalid input!");
+        printf("Invalid Hash Table Size!\n");
         return 0;
     }
 
-    for (i = 0; i < m; i++)
-        ht[i] = -1;
+    initialize();
 
-    for (i = 0; i < n; i++)
+    while(1)
     {
-        printf("\nEnter 4-digit employee key: ");
-        scanf("%d", &key);
+        printf("\n----- HASHING OPERATIONS -----\n");
+        printf("1. Insert Employee Key\n");
+        printf("2. Search Employee Key\n");
+        printf("3. Display Hash Table\n");
+        printf("4. Exit\n");
 
-        address = hash(key, m);
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
 
-        printf("Hash address = %d %% %d = %d\n",
-               key, m, address);
-
-        while (ht[address] != -1)
+        switch(choice)
         {
-            printf("Collision at address %d\n", address);
-            address = (address + 1) % m;
+            case 1:
+                insert();
+                break;
+
+            case 2:
+                search();
+                break;
+
+            case 3:
+                display();
+                break;
+
+            case 4:
+                return 0;
+
+            default:
+                printf("Invalid Choice!\n");
         }
-
-        ht[address] = key;
-
-        printf("Key %d inserted at location %d\n",
-               key, address);
-    }
-
-    printf("\nFinal Hash Table:\n");
-    printf("Address\tKey\n");
-
-    for (i = 0; i < m; i++)
-    {
-        printf("%02d\t", i);
-
-        if (ht[i] == -1)
-            printf("Empty\n");
-        else
-            printf("%d\n", ht[i]);
     }
 
     return 0;
